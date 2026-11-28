@@ -120,25 +120,15 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 #### Resource Investment Time Estimation
 
-The table groups the 12-week schedule in Section 5 into three work phases. For each phase, sum the hours agreed with each contributor. Use the agreed paid hours and rates to calculate labor cost.
+The estimate assumes five contributors, each working 20 hours per week for two weeks per phase. It budgets six weeks of team effort within the 12-week delivery schedule in Section 5. The labor estimate assumes that all five contributors volunteer their time.
 
 | Project phase | Total estimated hours |
 | :---: | :---: |
-| Phase 1. Scope and PWA foundation (weeks 1–4) | Pending team estimates |
-| Phase 2. Product lookup, OCR and speech (weeks 5–8) | Pending team estimates |
-| Phase 3. AWS trial, device validation and handover (weeks 9–12) | Pending team estimates |
-| **Total hours** | Sum of the three phase estimates |
-| **Total labor cost** | Pending agreed paid hours and rates |
-
-#### Resource Contribution Distribution
-
-Record confirmed time, financial support and expenses before calculating each participant's share of the total project value.
-
-| Participant | Contribution | Share of total value |
-| --- | --- | --- |
-| Internship program | Confirm mentoring, test devices and support for participant sessions. | Based on confirmed support |
-| Student project team | Development, infrastructure, testing and documentation. Record contributed hours by phase. | Based on confirmed hours and valuation |
-| AWS | Confirm any Free Tier allowances and credits on the target account, including their expiry and eligible services. | Based on actual credits and allowances applied |
+| Phase 1. Platform setup | 200 hours (5 people × 20 hours/week × 2 weeks) |
+| Phase 2. Core feature development | 200 hours (5 people × 20 hours/week × 2 weeks) |
+| Phase 3. Testing, deployment and handover | 200 hours (5 people × 20 hours/week × 2 weeks) |
+| **Total hours** | **600 hours** |
+| **Estimated labor cost** | **$0** |
 
 #### Cost Optimization Measures
 
@@ -149,7 +139,7 @@ Record confirmed time, financial support and expenses before calculating each pa
 
 #### Budget Control
 
-- **AWS spending target.** Plan for up to **US$30 in gross AWS charges over 90 days**, before credits. Track optional Google Cloud, devices, participant sessions and paid labor separately. [LabelVoice implementation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
+- **AWS spending target.** Set the proposal's 90-day AWS budget at **US$200 before credits**. Track optional Google Cloud, devices, participant sessions and any paid labor separately.
 - **Monitoring.** Assign a billing owner. Configure actual and forecast alerts in AWS Budgets, and review usage in Cost Explorer or a billing export. Review Google Cloud billing if cloud speech is enabled. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - **Approval.** Use pilot measurements to forecast low, expected and peak usage. Add AWS production and trial charges, verify account allowances, credits and applicable support and taxes, then add Google Cloud and approved delivery costs to calculate the project total.
 
