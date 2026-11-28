@@ -1,6 +1,8 @@
 baseURL = "https://duchuu0104.github.io/AWS-FCAJ/"
 relativeURLs = false
 canonifyURLs = true
+# The archived AGREEME proposal is unrelated to the LabelVoice report.
+ignoreFiles = ['[/\\]2-Proposal[/\\]Proposal\.pdf$']
 
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
