@@ -52,7 +52,7 @@ LabelVoice chia luồng xử lý giữa trình duyệt và các dịch vụ serv
 | Dịch vụ | Chức năng |
 | --- | --- |
 | Amazon API Gateway | Cung cấp HTTP API công khai qua HTTPS, chuyển yêu cầu web và API đến Lambda, đồng thời giới hạn tốc độ yêu cầu ở production và môi trường thử nghiệm. |
-| AWS Lambda | Chạy ba hàm production gồm Site để phục vụ PWA và kiểm tra trạng thái, Product để tra cứu mã vạch, và Speech để tạo giọng đọc đám mây tùy chọn. Môi trường thử nghiệm dùng một hàm với dữ liệu giả lập. |
+| AWS Lambda | Chạy ba hàm production gồm Site để phục vụ PWA và kiểm tra trạng thái, Product để tra cứu mã vạch, và Speech để tạo giọng đọc trên đám mây. Môi trường thử nghiệm dùng một hàm với dữ liệu giả lập. |
 | Amazon DynamoDB | Dùng các bảng theo nhu cầu để lưu kết quả tra cứu, bộ đếm hạn mức và khóa GTIN ngắn hạn. TTL đặt thời hạn cho các bản ghi tạm. |
 | AWS Identity and Access Management (IAM) | Tạo vai trò thực thi Lambda và cấp quyền cần thiết cho nhật ký, DynamoDB và secret của giọng đọc tùy chọn. |
 | Amazon CloudWatch | Thu thập nhật ký truy cập API và nhật ký Lambda trong CloudWatch Logs để theo dõi và xử lý sự cố. |
@@ -60,7 +60,7 @@ LabelVoice chia luồng xử lý giữa trình duyệt và các dịch vụ serv
 | AWS CloudFormation | Triển khai và quản lý các stack production và thử nghiệm do AWS CDK tạo. |
 | AWS Secrets Manager (tùy chọn) | Cung cấp khóa API Google Cloud Text-to-Speech từ secret hiện có cho hàm Speech khi đã cấu hình ARN của secret. |
 
-AWS CDK là công cụ định nghĩa hạ tầng. Bảng trên phản ánh các dịch vụ và tích hợp tùy chọn trong cấu hình triển khai của repo. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/d6efdf2ec2347e179418c4b0cdc176c634cec5b0/docs/diagrams/AWS_SERVICE_INVENTORY.md)
+AWS CDK là công cụ định nghĩa hạ tầng. Bảng trên phản ánh các dịch vụ và tích hợp tùy chọn trong cấu hình triển khai của repo. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
 #### Thiết kế thành phần
 
@@ -120,20 +120,23 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 #### Chi phí hạ tầng theo tháng
 
-Bảng dùng đơn giá công khai theo mức sử dụng cho LabelVoice tại Singapore, trước khi áp dụng hạn mức miễn phí, credit và thuế. Kịch bản minh họa dùng 100.000 đơn vị yêu cầu HTTP API tính phí mỗi tháng. Mỗi yêu cầu gọi một Lambda ARM64 với bộ nhớ 256 MiB và thời gian tính phí trung bình 250 ms. Cột 12 tháng giả định mức sử dụng và đơn giá giống nhau mỗi tháng. [Kịch bản trong repo](https://github.com/nhanhqq/LabelVoice/blob/d6efdf2ec2347e179418c4b0cdc176c634cec5b0/scripts/finops/ASSUMPTIONS.md)
+Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước đây. Dự toán của LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới.
 
 | Dịch vụ | Chi phí tháng (USD) | Chi phí 12 tháng (USD) |
-| --- | --- | --- |
-| Amazon API Gateway | 0,125 cho số đơn vị yêu cầu HTTP API trong kịch bản | 1,50 theo kịch bản |
-| AWS Lambda | Khoảng 0,1033 cho lượt gọi và thời gian chạy trong kịch bản | Khoảng 1,24 theo kịch bản |
-| Amazon DynamoDB | Tính theo đơn vị đọc, ghi và dung lượng lưu trữ tính bằng GB-tháng | Chờ số liệu sử dụng |
-| AWS Identity and Access Management (IAM) | 0 cho vai trò thực thi | 0 |
-| Amazon CloudWatch | Tính theo dung lượng log tiếp nhận, lưu trữ và dữ liệu quét nếu dùng Logs Insights | Chờ số liệu sử dụng |
-| Amazon Simple Storage Service (Amazon S3) | Tính theo lưu trữ gói triển khai và lượt yêu cầu đến bucket | Chờ số liệu sử dụng |
-| AWS CloudFormation | 0 phí dịch vụ khi triển khai các tài nguyên AWS gốc trong cấu hình này | 0 phí dịch vụ |
-| AWS Secrets Manager (tùy chọn) | 0,40 cho mỗi secret lưu trong một tháng, cộng 0,05 cho mỗi 10.000 lượt gọi API | 4,80 nếu lưu một secret cả năm, cộng phí gọi API |
+| --- | ---: | ---: |
+| Amazon S3 | 1,80 | 21,60 |
+| Amazon API Gateway | 0,05 | 0,60 |
+| Amazon DynamoDB | 4,02 | 48,24 |
+| AWS Secrets Manager | 1,08 | 12,96 |
+| Amazon Route 53 | 2,04 | 24,48 |
+| Amazon Cognito | 1,00 | 12,00 |
+| AWS Amplify | 16,25 | 195,00 |
+| Amazon CloudWatch | 0,53 | 6,36 |
+| Amazon Bedrock | 1,13 | 13,56 |
+| Amazon Lambda | 0,01 | 0,12 |
+| **Tổng cộng** | **27,91 USD/tháng** | **334,92 USD/12 tháng** |
 
-**Tổng minh họa cho API Gateway và Lambda.** Khoảng **0,23 USD/tháng** hoặc **2,74 USD trong 12 tháng**. Để tính tổng chi phí hạ tầng, cần thêm mức sử dụng DynamoDB, CloudWatch, S3, lưu lượng ra Internet, môi trường thử nghiệm và phí Secrets Manager nếu áp dụng. Google Cloud Text-to-Speech tính phí riêng khi bật. Xem đơn giá và dữ liệu cần đo trong mục **Đơn giá và cách tính chi tiết** bên dưới.
+[Dự toán AGREEME trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
 
 #### Chi phí nhóm triển khai
 
