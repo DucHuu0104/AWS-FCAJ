@@ -124,7 +124,7 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 #### Chi phí hạ tầng theo tháng
 
-Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước đây. Dự toán của LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới.
+Bảng dưới đây trình bày dự toán tham khảo của AGREEME cùng phí dịch vụ trực tiếp cho vai trò IAM và việc dùng CloudFormation để triển khai tài nguyên AWS gốc của LabelVoice. Dự toán LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới. [Giá IAM](https://aws.amazon.com/iam/faqs/) · [Giá CloudFormation](https://aws.amazon.com/cloudformation/pricing/)
 
 | Dịch vụ | Chi phí tháng (USD) | Chi phí 12 tháng (USD) |
 | --- | ---: | ---: |
@@ -138,6 +138,8 @@ Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước 
 | Amazon CloudWatch | 0,53 | 6,36 |
 | Amazon Bedrock | 1,13 | 13,56 |
 | Amazon Lambda | 0,01 | 0,12 |
+| AWS Identity and Access Management (IAM) | 0,00 | 0,00 |
+| AWS CloudFormation | 0,00 | 0,00 |
 | **Tổng cộng** | **27,91 USD/tháng** | **334,92 USD/12 tháng** |
 
 [Dự toán AGREEME trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)

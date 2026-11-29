@@ -124,7 +124,7 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 #### Infrastructure Costs (per month)
 
-The table below shows the reference estimate for the earlier AGREEME project. See **Unit prices and calculation details** below for the LabelVoice estimate.
+The table shows the AGREEME reference estimate and the direct fees for LabelVoice's IAM roles and its use of CloudFormation to deploy native AWS resources. See **Unit prices and calculation details** below for the LabelVoice estimate. [IAM pricing](https://aws.amazon.com/iam/faqs/) · [CloudFormation pricing](https://aws.amazon.com/cloudformation/pricing/)
 
 | Service | Monthly Cost (USD) | 12-Month Cost (USD) |
 | --- | ---: | ---: |
@@ -138,6 +138,8 @@ The table below shows the reference estimate for the earlier AGREEME project. Se
 | Amazon CloudWatch | $0.53 | $6.36 |
 | Amazon Bedrock | $1.13 | $13.56 |
 | Amazon Lambda | $0.01 | $0.12 |
+| AWS Identity and Access Management (IAM) | $0.00 | $0.00 |
+| AWS CloudFormation | $0.00 | $0.00 |
 | **Total** | **$27.91/month** | **$334.92/12 months** |
 
 [AGREEME estimate in AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
