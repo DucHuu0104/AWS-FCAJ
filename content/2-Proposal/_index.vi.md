@@ -142,16 +142,6 @@ Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước 
 
 [Dự toán AGREEME trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
 
-#### Chi phí nhóm triển khai
-
-Đơn giá theo giờ dưới đây lấy từ bản đề xuất tham khảo của AGREEME.
-
-| Vai trò | Đơn giá theo giờ (USD) |
-| --- | ---: |
-| Kiến trúc sư giải pháp | 2,30 |
-| Kỹ sư phần mềm | 0,70 |
-| Kỹ sư AI | 0,70 |
-
 #### Biện pháp tối ưu chi phí
 
 - **OCR và giọng đọc trên thiết bị.** Chạy Tesseract trong trình duyệt và sử dụng giọng đọc của thiết bị khi có sẵn. Tính riêng chi phí giọng Google Cloud tùy chọn.

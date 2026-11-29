@@ -142,16 +142,6 @@ The table below shows the reference estimate for the earlier AGREEME project. Se
 
 [AGREEME estimate in AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
 
-#### Implementation Team Cost
-
-The following hourly rates are from the AGREEME reference proposal.
-
-| Role | Hourly Rate (USD) |
-| --- | ---: |
-| Solution Architect | $2.30/hour |
-| Software Engineer | $0.70/hour |
-| AI Engineer | $0.70/hour |
-
 #### Cost Optimization Measures
 
 - **On-device OCR and speech.** Run Tesseract OCR in the browser and use the device's speech synthesis when available. Price the optional Google Cloud voice separately.
