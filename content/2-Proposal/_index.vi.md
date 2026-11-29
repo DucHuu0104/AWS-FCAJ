@@ -116,7 +116,7 @@ Tiến độ dự kiến gồm sáu giai đoạn trong **12 tuần**. Xác nhậ
 | Tuần 9–10 | Kiểm tra triển khai stack AWS thử nghiệm với dữ liệu giả lập, gồm định tuyến, bộ nhớ đệm, hạn mức và nhật ký. |
 | Tuần 11–12 | Xác thực trên điện thoại và với người dùng mục tiêu, rà soát điều kiện vận hành production và bàn giao hướng dẫn. |
 
-Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy thử thực tế và kỳ theo dõi chi phí khi bắt đầu pilot.
+Ghi ngày chạy thử thực tế và kỳ theo dõi chi phí khi bắt đầu pilot.
 
 ---
 
@@ -124,7 +124,7 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 #### Chi phí hạ tầng theo tháng
 
-Bảng dưới đây trình bày dự toán tham khảo của AGREEME cùng phí dịch vụ trực tiếp cho vai trò IAM và việc dùng CloudFormation để triển khai tài nguyên AWS gốc của LabelVoice. Dự toán LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới. [Giá IAM](https://aws.amazon.com/iam/faqs/) · [Giá CloudFormation](https://aws.amazon.com/cloudformation/pricing/)
+Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước đây. Dự toán của LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới.
 
 | Dịch vụ | Chi phí tháng (USD) | Chi phí 12 tháng (USD) |
 | --- | ---: | ---: |
@@ -138,8 +138,6 @@ Bảng dưới đây trình bày dự toán tham khảo của AGREEME cùng phí
 | Amazon CloudWatch | 0,53 | 6,36 |
 | Amazon Bedrock | 1,13 | 13,56 |
 | Amazon Lambda | 0,01 | 0,12 |
-| AWS Identity and Access Management (IAM) | 0,00 | 0,00 |
-| AWS CloudFormation | 0,00 | 0,00 |
 | **Tổng cộng** | **27,91 USD/tháng** | **334,92 USD/12 tháng** |
 
 [Dự toán AGREEME trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
@@ -165,7 +163,6 @@ Bản đề xuất tham khảo ước tính **592 giờ** làm việc với chi 
 
 #### Kiểm soát ngân sách
 
-- **Mục tiêu chi phí AWS.** Dự kiến **tối đa 30 USD chi phí AWS gộp trong 90 ngày** trước khi trừ credit. Theo dõi riêng giọng đọc Google Cloud tùy chọn, thiết bị, các buổi thử nghiệm với người dùng và chi phí nhân sự. [Kế hoạch triển khai LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
 - **Theo dõi.** Phân công người theo dõi hóa đơn. Cấu hình cảnh báo chi phí thực tế và dự báo qua AWS Budgets, đối chiếu mức sử dụng qua Cost Explorer hoặc dữ liệu thanh toán xuất ra. Theo dõi riêng hóa đơn Google Cloud nếu bật giọng đọc đám mây. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - **Duyệt dự toán.** Dùng số liệu thử nghiệm để ước tính ba mức tải thấp, dự kiến và cao. Cộng phí production và thử nghiệm trên AWS, kiểm tra hạn mức, credit, phí hỗ trợ và thuế áp dụng, sau đó cộng phần Google Cloud và chi phí thực hiện đã được duyệt để tính tổng dự án.
 

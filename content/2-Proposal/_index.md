@@ -116,7 +116,7 @@ The proposed **12-week** schedule has six phases. Close each phase after checkin
 | Weeks 9–10 | Check the AWS trial stack with synthetic data, including routing, caching, quotas, and logging. |
 | Weeks 11–12 | Validate on physical phones and with target users, review production prerequisites, and hand over operating instructions. |
 
-The 90-day AWS spending window in Section 6 is a budget planning period. Record the actual trial dates and monitoring period at pilot kickoff.
+Record the actual trial dates and monitoring period at pilot kickoff.
 
 ---
 
@@ -124,7 +124,7 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 #### Infrastructure Costs (per month)
 
-The table shows the AGREEME reference estimate and the direct fees for LabelVoice's IAM roles and its use of CloudFormation to deploy native AWS resources. See **Unit prices and calculation details** below for the LabelVoice estimate. [IAM pricing](https://aws.amazon.com/iam/faqs/) · [CloudFormation pricing](https://aws.amazon.com/cloudformation/pricing/)
+The table below shows the reference estimate for the earlier AGREEME project. See **Unit prices and calculation details** below for the LabelVoice estimate.
 
 | Service | Monthly Cost (USD) | 12-Month Cost (USD) |
 | --- | ---: | ---: |
@@ -138,8 +138,6 @@ The table shows the AGREEME reference estimate and the direct fees for LabelVoic
 | Amazon CloudWatch | $0.53 | $6.36 |
 | Amazon Bedrock | $1.13 | $13.56 |
 | Amazon Lambda | $0.01 | $0.12 |
-| AWS Identity and Access Management (IAM) | $0.00 | $0.00 |
-| AWS CloudFormation | $0.00 | $0.00 |
 | **Total** | **$27.91/month** | **$334.92/12 months** |
 
 [AGREEME estimate in AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
@@ -165,7 +163,6 @@ The reference proposal estimates **592 hours** of work and approximately **$637.
 
 #### Budget Control
 
-- **AWS spending target.** Plan for up to **US$30 in gross AWS charges over 90 days**, before credits. Track optional Google Cloud, devices, participant sessions and paid labor separately. [LabelVoice implementation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
 - **Monitoring.** Assign a billing owner. Configure actual and forecast alerts in AWS Budgets, and review usage in Cost Explorer or a billing export. Review Google Cloud billing if cloud speech is enabled. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - **Approval.** Use pilot measurements to forecast low, expected and peak usage. Add AWS production and trial charges, verify account allowances, credits and applicable support and taxes, then add Google Cloud and approved delivery costs to calculate the project total.
 
