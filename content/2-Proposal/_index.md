@@ -118,47 +118,9 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 ### 6. Budget Estimation
 
-#### Resource Investment Time Estimation
+The estimate uses public on-demand prices in **Asia Pacific (Singapore), `ap-southeast-1`**, the CDK default region. Rates were checked on **29 November 2026** and are expressed in USD. The LabelVoice planning document sets a **US$30 gross AWS spending target for the 90-day build and pilot**. The target is for AWS charges before credits and excludes Google Cloud and project delivery expenses. Approve the forecast against the target after collecting usage and reviewing billing. [Budget target in the source plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target) · [AWS Pricing Calculator](https://calculator.aws/)
 
-The table groups the 12-week schedule in Section 5 into three work phases. For each phase, sum the hours agreed with each contributor. Use the agreed paid hours and rates to calculate labor cost.
-
-| Project phase | Total estimated hours |
-| :---: | :---: |
-| Phase 1. Scope and PWA foundation (weeks 1–4) | Pending team estimates |
-| Phase 2. Product lookup, OCR and speech (weeks 5–8) | Pending team estimates |
-| Phase 3. AWS trial, device validation and handover (weeks 9–12) | Pending team estimates |
-| **Total hours** | Sum of the three phase estimates |
-| **Total labor cost** | Pending agreed paid hours and rates |
-
-#### Resource Contribution Distribution
-
-Record confirmed time, financial support and expenses before calculating each participant's share of the total project value.
-
-| Participant | Contribution | Share of total value |
-| --- | --- | --- |
-| Internship program | Confirm mentoring, test devices and support for participant sessions. | Based on confirmed support |
-| Student project team | Development, infrastructure, testing and documentation. Record contributed hours by phase. | Based on confirmed hours and valuation |
-| AWS | Confirm any Free Tier allowances and credits on the target account, including their expiry and eligible services. | Based on actual credits and allowances applied |
-
-#### Cost Optimization Measures
-
-- **On-device OCR and speech.** Run Tesseract OCR in the browser and use the device's speech synthesis when available. Price the optional Google Cloud voice separately.
-- **Caching.** Cache product hits and misses in DynamoDB to reduce repeat provider calls. Cache the PWA shell and downloaded OCR assets with the service worker to reduce repeat transfers.
-- **Usage limits.** Use on-demand DynamoDB, ARM64 Lambda, API throttling, reserved concurrency and application quotas to manage demand during the pilot.
-- **Log retention and trial cleanup.** Retain production logs for 14 days. Confirm that the temporary trial stack and S3 artifacts are removed after phone testing.
-
-#### Budget Control
-
-- **AWS spending target.** Plan for up to **US$30 in gross AWS charges over 90 days**, before credits. Track optional Google Cloud, devices, participant sessions and paid labor separately. [LabelVoice implementation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
-- **Monitoring.** Assign a billing owner. Configure actual and forecast alerts in AWS Budgets, and review usage in Cost Explorer or a billing export. Review Google Cloud billing if cloud speech is enabled. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- **Approval.** Use pilot measurements to forecast low, expected and peak usage. Add AWS production and trial charges, verify account allowances, credits and applicable support and taxes, then add Google Cloud and approved delivery costs to calculate the project total.
-
-<details>
-<summary>Unit prices and calculation details</summary>
-
-The public rates below are in USD for **Asia Pacific (Singapore), `ap-southeast-1`**, the CDK default region, checked on **29 November 2026**. [AWS Pricing Calculator](https://calculator.aws/)
-
-##### Production costs
+#### Production costs
 
 | Cost item | Public unit rate in Singapore | What to size or measure |
 | --- | --- | --- |
@@ -174,7 +136,7 @@ The public rates below are in USD for **Asia Pacific (Singapore), `ap-southeast-
 
 In a local run of the Site handler with gzip enabled, the OCR engine and Vietnamese model returned 2,204,518 bytes combined. At the first paid transfer tier, 1,000 such downloads would cost about $0.25 for those two response bodies. Use pilot network measurements for the complete page, repeated visits and audio.
 
-##### Optional voice and the temporary trial
+#### Optional voice and the temporary trial
 
 | Cost item | Rate and calculation basis |
 | --- | --- |
@@ -182,9 +144,19 @@ In a local run of the Site handler with gzip enabled, the OCR engine and Vietnam
 | Google Cloud Text-to-Speech | The adapter selects `vi-VN-Neural2-A`. Price the characters sent to Google at $16 per million billable characters at the published Neural2 rate. Verify any Google allowance separately. The code limits speech to 5 attempts per minute, 100 per UTC day, and 4,500 UTF-8 bytes per request. These controls count requests and bytes. Google bills characters. Include speech Lambda, quota writes, secret reads and audio egress in the AWS rows. [Google pricing](https://cloud.google.com/text-to-speech/pricing) · [Speech adapter](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice/google_tts.py) |
 | Temporary HTTPS trial | Estimate per run using HTTP requests, one 128 MiB ARM64 Lambda, DynamoDB on demand, API and Lambda logs, egress, and S3 storage and requests for the temporary ZIP. Trial retention is 3 days for API logs and 7 days for Lambda logs. The interactive phone test has a 30-minute automatic cleanup trigger. Include setup and cleanup time and verify that the stack, ZIP and bucket have been removed after the run. [Trial stack](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-trial-stack.js) · [Trial script](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh) |
 
-Budget the delivery of PWA and OCR assets in the AWS rows. Check Open Food Facts usage terms, attribution and usage limits before production. Record device loan or purchase costs, network costs and any approved participant expenses in the delivery budget. Use measured monthly traffic for longer-term forecasts.
+Device speech and browser OCR add no metered cloud inference to the identified design. Budget their web asset delivery in the AWS rows. Open Food Facts is the external read-only data source. Check its usage terms, attribution and limits before production. The current stack uses the API Gateway endpoint and has no cost line for Route 53, a custom domain or certificate, Amplify, Cognito, Bedrock, Amazon Polly, Textract, RDS, or NAT Gateway. Price any new services, AWS support charges if applicable, and taxes when the operating scope and account are confirmed. [Service inventory](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
-</details>
+#### Delivery costs and budget approval
+
+| Item | Budget input to confirm |
+| --- | --- |
+| Engineering, testing and handover | Record approved hours per workstream (PWA/OCR, API/data, infrastructure/operations, device testing and documentation) and multiply each by the agreed rate. Record student time as effort if unpaid. The repo provides no verified hours or rates for this proposal. |
+| Devices and participant sessions | Confirm which test phones are already available. Record actual purchase or loan costs, network costs, and any approved participant or travel expenses separately. |
+| Ongoing operation | Assign an owner for usage and billing review, documentation and maintenance. Before approving a total, record requests and billed Lambda duration by function, DynamoDB capacity consumed, log ingestion and storage, outbound bytes by response type, and deployment artifact storage. Capture Google characters and AWS secret calls separately if cloud voice is enabled. |
+
+Use a dated estimate with low, expected and peak usage once the pilot provides measurements. Compare it with Cost Explorer or the billing export and check credits, free allowances and taxes separately. Configure actual and forecast AWS Budgets alerts for the approved threshold and use Google Cloud billing controls for optional speech. AWS Budgets alerts can lag usage. The operator should review costs, disable optional voice when needed and verify trial cleanup. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+
+To total the budget, add the monthly AWS production costs and the AWS trial costs for the planning period. Compare that gross AWS subtotal with the 90-day target, then add the Google Cloud subtotal and approved delivery costs for the project total. A longer-term forecast also needs a monthly traffic profile. The pilot and any approved delivery expenses supply the remaining inputs.
 
 ---
 

@@ -118,47 +118,9 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 ### 6. Ước tính ngân sách
 
-#### Ước tính thời gian thực hiện
+Đơn giá theo mức sử dụng tại **Asia Pacific (Singapore), `ap-southeast-1`**, vùng mặc định của CDK, được kiểm tra ngày **29/11/2026** và tính bằng USD. Kế hoạch LabelVoice đặt **mục tiêu chi phí AWS gộp không quá 30 USD trong 90 ngày triển khai và thử nghiệm**. Mục tiêu áp dụng cho chi phí AWS trước khi trừ credit, với chi phí Google Cloud và chi phí thực hiện dự án được tính riêng. Cần đo mức sử dụng và đối chiếu dữ liệu thanh toán trước khi duyệt dự toán theo mục tiêu này. [Mục tiêu ngân sách trong kế hoạch gốc](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target) · [AWS Pricing Calculator](https://calculator.aws/)
 
-Bảng dưới đây gộp tiến độ 12 tuần ở mục 5 thành ba giai đoạn. Với mỗi giai đoạn, cộng số giờ đã thống nhất với từng người tham gia. Chi phí nhân sự tính từ số giờ có thù lao và đơn giá đã thống nhất.
-
-| Giai đoạn dự án | Tổng số giờ dự kiến |
-| :---: | :---: |
-| Giai đoạn 1. Xác định phạm vi và xây dựng nền tảng PWA (tuần 1–4) | Chờ nhóm ước tính |
-| Giai đoạn 2. Tra cứu sản phẩm, OCR và giọng đọc (tuần 5–8) | Chờ nhóm ước tính |
-| Giai đoạn 3. Thử nghiệm AWS, kiểm tra trên thiết bị và bàn giao (tuần 9–12) | Chờ nhóm ước tính |
-| **Tổng số giờ** | Cộng dự toán của ba giai đoạn |
-| **Tổng chi phí nhân sự** | Chờ xác nhận số giờ có thù lao và đơn giá |
-
-#### Phân bổ đóng góp nguồn lực
-
-Ghi nhận thời gian đóng góp, hỗ trợ tài chính và chi phí đã xác nhận trước khi tính tỷ lệ đóng góp của từng bên vào tổng giá trị dự án.
-
-| Bên tham gia | Đóng góp | Tỷ lệ trong tổng giá trị |
-| --- | --- | --- |
-| Chương trình thực tập | Xác nhận hỗ trợ hướng dẫn, thiết bị và các buổi thử nghiệm với người dùng. | Theo phần hỗ trợ đã xác nhận |
-| Nhóm sinh viên thực hiện | Phát triển, xây dựng hạ tầng, kiểm thử và viết tài liệu. Ghi số giờ đóng góp theo giai đoạn. | Theo số giờ và giá trị đã xác nhận |
-| AWS | Xác nhận hạn mức Free Tier và credit trên tài khoản đích, gồm hạn dùng và các dịch vụ đủ điều kiện. | Theo credit và hạn mức thực tế được áp dụng |
-
-#### Biện pháp tối ưu chi phí
-
-- **OCR và giọng đọc trên thiết bị.** Chạy Tesseract trong trình duyệt và sử dụng giọng đọc của thiết bị khi có sẵn. Tính riêng chi phí giọng Google Cloud tùy chọn.
-- **Bộ nhớ đệm.** Lưu kết quả tìm thấy và không tìm thấy trong DynamoDB để giảm số lần gọi nguồn dữ liệu. Service worker lưu giao diện PWA và tài nguyên OCR đã tải để giảm lưu lượng tải lại.
-- **Giới hạn sử dụng.** Dùng DynamoDB theo nhu cầu và Lambda ARM64, đồng thời áp dụng giới hạn tốc độ API, số lượt Lambda chạy đồng thời và hạn mức trong ứng dụng.
-- **Lưu nhật ký và dọn môi trường thử nghiệm.** Giữ nhật ký production trong 14 ngày. Kiểm tra stack thử nghiệm và gói triển khai trong S3 đã được xóa sau khi thử trên điện thoại.
-
-#### Kiểm soát ngân sách
-
-- **Mục tiêu chi phí AWS.** Dự kiến **tối đa 30 USD chi phí AWS gộp trong 90 ngày** trước khi trừ credit. Theo dõi riêng giọng đọc Google Cloud tùy chọn, thiết bị, các buổi thử nghiệm với người dùng và chi phí nhân sự. [Kế hoạch triển khai LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
-- **Theo dõi.** Phân công người theo dõi hóa đơn. Cấu hình cảnh báo chi phí thực tế và dự báo qua AWS Budgets, đối chiếu mức sử dụng qua Cost Explorer hoặc dữ liệu thanh toán xuất ra. Theo dõi riêng hóa đơn Google Cloud nếu bật giọng đọc đám mây. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- **Duyệt dự toán.** Dùng số liệu thử nghiệm để ước tính ba mức tải thấp, dự kiến và cao. Cộng phí production và thử nghiệm trên AWS, kiểm tra hạn mức, credit, phí hỗ trợ và thuế áp dụng, sau đó cộng phần Google Cloud và chi phí thực hiện đã được duyệt để tính tổng dự án.
-
-<details>
-<summary>Đơn giá và cách tính chi tiết</summary>
-
-Các đơn giá công khai dưới đây tính bằng USD tại **Asia Pacific (Singapore), `ap-southeast-1`**, vùng mặc định của CDK, đối chiếu ngày **29/11/2026**. [AWS Pricing Calculator](https://calculator.aws/)
-
-##### Chi phí production
+#### Chi phí production
 
 | Hạng mục | Đơn giá công khai tại Singapore | Khối lượng cần xác định |
 | --- | --- | --- |
@@ -174,7 +136,7 @@ Các đơn giá công khai dưới đây tính bằng USD tại **Asia Pacific (
 
 Trong lần chạy Site handler trên máy với gzip, bộ OCR và mô hình tiếng Việt trả tổng cộng 2.204.518 byte. Ở bậc truyền dữ liệu tính phí đầu tiên, 1.000 lần tải như vậy tốn khoảng 0,25 USD cho riêng hai nội dung phản hồi đó. Dùng số liệu mạng của pilot để tính cả trang, các lần truy cập lặp lại và âm thanh.
 
-##### Giọng đọc tùy chọn và môi trường thử nghiệm
+#### Giọng đọc tùy chọn và môi trường thử nghiệm
 
 | Hạng mục | Đơn giá và cách tính |
 | --- | --- |
@@ -182,9 +144,19 @@ Trong lần chạy Site handler trên máy với gzip, bộ OCR và mô hình ti
 | Google Cloud Text-to-Speech | Adapter dùng giọng `vi-VN-Neural2-A`. Tính 16 USD/triệu ký tự chịu phí theo bảng giá Neural2 và xác nhận riêng hạn mức miễn phí của Google. Mã giới hạn 5 lượt/phút, 100 lượt/ngày UTC và 4.500 byte UTF-8/yêu cầu. Đây là giới hạn theo lượt và byte. Google tính phí theo ký tự. Phí Lambda Speech, ghi bộ đếm, đọc secret và truyền âm thanh thuộc các dòng AWS. [Bảng giá Google](https://cloud.google.com/text-to-speech/pricing) · [Adapter giọng đọc](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice/google_tts.py) |
 | Thử nghiệm HTTPS ngắn hạn | Tính theo mỗi lần chạy, gồm yêu cầu HTTP, một Lambda ARM64 128 MiB, DynamoDB theo nhu cầu, log API và Lambda, lưu lượng ra và gói ZIP tạm trên S3. Log API giữ 3 ngày và log Lambda giữ 7 ngày. Chế độ kiểm tra bằng điện thoại tự kích hoạt dọn dẹp sau 30 phút. Tính cả thời gian dựng và dọn môi trường, rồi kiểm tra stack, ZIP và bucket đã được xóa. [Stack thử nghiệm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-trial-stack.js) · [Script thử nghiệm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh) |
 
-Tính lưu lượng tải PWA và tài nguyên OCR trong các dòng chi phí AWS. Kiểm tra điều khoản, cách ghi nguồn và hạn mức Open Food Facts trước khi chạy production. Ghi chi phí mua hoặc mượn thiết bị, chi phí mạng và khoản hỗ trợ người tham gia đã duyệt vào ngân sách thực hiện. Dùng lưu lượng đo theo từng tháng để dự báo dài hạn.
+Giọng thiết bị và OCR trên trình duyệt không phát sinh phí gọi dịch vụ AI trên đám mây trong cấu hình này. Lưu lượng tải tài nguyên web được tính trong các dòng AWS. Open Food Facts là nguồn đọc bên ngoài. Cần xác nhận điều khoản, ghi nguồn và giới hạn API trước khi mở production. Stack hiện dùng endpoint API Gateway và không có hạng mục Route 53, tên miền hoặc chứng chỉ riêng, Amplify, Cognito, Bedrock, Amazon Polly, Textract, RDS hay NAT Gateway. Các dịch vụ bổ sung, phí AWS Support nếu áp dụng và thuế cần được tính khi đã xác nhận phạm vi và tài khoản. [Danh mục dịch vụ](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
-</details>
+#### Chi phí thực hiện và duyệt ngân sách
+
+| Hạng mục | Dữ liệu cần xác nhận để lập ngân sách |
+| --- | --- |
+| Phát triển, kiểm thử và bàn giao | Ghi số giờ được duyệt theo hạng mục (PWA/OCR, API/dữ liệu, hạ tầng/vận hành, kiểm thử thiết bị và tài liệu) rồi nhân với đơn giá đã thống nhất. Nếu là thời gian sinh viên không nhận thù lao, ghi nhận dưới dạng công sức. Repo chưa có số giờ và đơn giá đã xác minh cho Proposal này. |
+| Thiết bị và thử nghiệm với người dùng | Xác nhận điện thoại thử nghiệm đang có. Ghi riêng chi phí mua hoặc mượn, chi phí mạng và khoản hỗ trợ người tham gia hoặc đi lại nếu được duyệt. |
+| Vận hành | Phân công người theo dõi mức dùng, hóa đơn, tài liệu và bảo trì. Trước khi duyệt tổng, ghi nhận số yêu cầu, thời lượng tính phí từng Lambda, đơn vị đọc/ghi DynamoDB, log tiếp nhận và lưu trữ, byte tải ra theo loại phản hồi và dung lượng gói triển khai. Ghi riêng ký tự tính phí Google và lượt đọc secret nếu bật giọng đám mây. |
+
+Khi có dữ liệu pilot, lập dự toán có ngày đối chiếu cho các mức tải thấp, dự kiến và cao. So sánh với Cost Explorer hoặc dữ liệu xuất từ hệ thống thanh toán, rồi kiểm tra riêng credit, hạn mức miễn phí và thuế. Cấu hình cảnh báo theo chi phí thực tế và dự báo qua AWS Budgets ở ngưỡng được duyệt. Dùng công cụ theo dõi chi phí Google Cloud nếu bật giọng tùy chọn. Cảnh báo AWS Budgets có thể đến sau khi phát sinh chi phí. Người vận hành cần theo dõi hóa đơn, tắt giọng tùy chọn khi cần và xác nhận dọn xong môi trường thử nghiệm. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+
+Để tính tổng ngân sách, cộng chi phí production theo từng tháng với chi phí các lần thử trên AWS trong kỳ dự toán. Đối chiếu tổng AWS trước credit với mục tiêu 90 ngày, sau đó cộng chi phí Google Cloud và chi phí thực hiện đã được duyệt để ra tổng dự án. Dự báo dài hơn cần có lưu lượng dự kiến theo từng tháng. Dùng số liệu pilot và các khoản đã được duyệt để điền những đầu vào còn thiếu.
 
 ---
 
