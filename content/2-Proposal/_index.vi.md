@@ -150,18 +150,6 @@ Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước 
 
 Bản đề xuất tham khảo ước tính **592 giờ** làm việc với chi phí nhân sự khoảng **637,12 USD**.
 
-#### Ước tính thời gian thực hiện
-
-Bảng dưới đây gộp tiến độ 12 tuần ở mục 5 thành ba giai đoạn. Với mỗi giai đoạn, cộng số giờ đã thống nhất với từng người tham gia. Chi phí nhân sự tính từ số giờ có thù lao và đơn giá đã thống nhất.
-
-| Giai đoạn dự án | Tổng số giờ dự kiến |
-| :---: | :---: |
-| Giai đoạn 1. Xác định phạm vi và xây dựng nền tảng PWA (tuần 1–4) | Chờ nhóm ước tính |
-| Giai đoạn 2. Tra cứu sản phẩm, OCR và giọng đọc (tuần 5–8) | Chờ nhóm ước tính |
-| Giai đoạn 3. Thử nghiệm AWS, kiểm tra trên thiết bị và bàn giao (tuần 9–12) | Chờ nhóm ước tính |
-| **Tổng số giờ** | Cộng dự toán của ba giai đoạn |
-| **Tổng chi phí nhân sự** | Chờ xác nhận số giờ có thù lao và đơn giá |
-
 #### Biện pháp tối ưu chi phí
 
 - **OCR và giọng đọc trên thiết bị.** Chạy Tesseract trong trình duyệt và sử dụng giọng đọc của thiết bị khi có sẵn. Tính riêng chi phí giọng Google Cloud tùy chọn.

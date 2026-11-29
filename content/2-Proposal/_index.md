@@ -150,18 +150,6 @@ The following hourly rates and effort are from the AGREEME reference proposal.
 
 The reference proposal estimates **592 hours** of work and approximately **$637.12** in labor costs.
 
-#### Resource Investment Time Estimation
-
-The table groups the 12-week schedule in Section 5 into three work phases. For each phase, sum the hours agreed with each contributor. Use the agreed paid hours and rates to calculate labor cost.
-
-| Project phase | Total estimated hours |
-| :---: | :---: |
-| Phase 1. Scope and PWA foundation (weeks 1–4) | Pending team estimates |
-| Phase 2. Product lookup, OCR and speech (weeks 5–8) | Pending team estimates |
-| Phase 3. AWS trial, device validation and handover (weeks 9–12) | Pending team estimates |
-| **Total hours** | Sum of the three phase estimates |
-| **Total labor cost** | Pending agreed paid hours and rates |
-
 #### Cost Optimization Measures
 
 - **On-device OCR and speech.** Run Tesseract OCR in the browser and use the device's speech synthesis when available. Price the optional Google Cloud voice separately.
