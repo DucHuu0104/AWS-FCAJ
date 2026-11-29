@@ -120,15 +120,25 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 #### Ước tính thời gian thực hiện
 
-Dự toán giả định nhóm có 5 người, mỗi người dành 20 giờ mỗi tuần trong 2 tuần cho mỗi giai đoạn. Dự toán công sức tương ứng với 6 tuần làm việc của nhóm trong tiến độ 12 tuần ở mục 5. Chi phí nhân sự dựa trên giả định cả nhóm đóng góp thời gian tự nguyện.
+Bảng dưới đây gộp tiến độ 12 tuần ở mục 5 thành ba giai đoạn. Với mỗi giai đoạn, cộng số giờ đã thống nhất với từng người tham gia. Chi phí nhân sự tính từ số giờ có thù lao và đơn giá đã thống nhất.
 
 | Giai đoạn dự án | Tổng số giờ dự kiến |
 | :---: | :---: |
-| Giai đoạn 1. Xây dựng nền tảng | 200 giờ (5 người × 20 giờ/tuần × 2 tuần) |
-| Giai đoạn 2. Phát triển tính năng chính | 200 giờ (5 người × 20 giờ/tuần × 2 tuần) |
-| Giai đoạn 3. Kiểm thử, triển khai và bàn giao | 200 giờ (5 người × 20 giờ/tuần × 2 tuần) |
-| **Tổng số giờ** | **600 giờ** |
-| **Chi phí nhân sự dự kiến** | **0 USD** |
+| Giai đoạn 1. Xác định phạm vi và xây dựng nền tảng PWA (tuần 1–4) | Chờ nhóm ước tính |
+| Giai đoạn 2. Tra cứu sản phẩm, OCR và giọng đọc (tuần 5–8) | Chờ nhóm ước tính |
+| Giai đoạn 3. Thử nghiệm AWS, kiểm tra trên thiết bị và bàn giao (tuần 9–12) | Chờ nhóm ước tính |
+| **Tổng số giờ** | Cộng dự toán của ba giai đoạn |
+| **Tổng chi phí nhân sự** | Chờ xác nhận số giờ có thù lao và đơn giá |
+
+#### Phân bổ đóng góp nguồn lực
+
+Ghi nhận thời gian đóng góp, hỗ trợ tài chính và chi phí đã xác nhận trước khi tính tỷ lệ đóng góp của từng bên vào tổng giá trị dự án.
+
+| Bên tham gia | Đóng góp | Tỷ lệ trong tổng giá trị |
+| --- | --- | --- |
+| Chương trình thực tập | Xác nhận hỗ trợ hướng dẫn, thiết bị và các buổi thử nghiệm với người dùng. | Theo phần hỗ trợ đã xác nhận |
+| Nhóm sinh viên thực hiện | Phát triển, xây dựng hạ tầng, kiểm thử và viết tài liệu. Ghi số giờ đóng góp theo giai đoạn. | Theo số giờ và giá trị đã xác nhận |
+| AWS | Xác nhận hạn mức Free Tier và credit trên tài khoản đích, gồm hạn dùng và các dịch vụ đủ điều kiện. | Theo credit và hạn mức thực tế được áp dụng |
 
 #### Biện pháp tối ưu chi phí
 
@@ -139,7 +149,7 @@ Dự toán giả định nhóm có 5 người, mỗi người dành 20 giờ m�
 
 #### Kiểm soát ngân sách
 
-- **Mục tiêu chi phí AWS.** Ngân sách AWS trong Proposal là **200 USD cho 90 ngày**, trước khi trừ credit. Theo dõi riêng giọng đọc Google Cloud tùy chọn, thiết bị, các buổi thử nghiệm với người dùng và chi phí nhân sự có thù lao nếu phát sinh.
+- **Mục tiêu chi phí AWS.** Dự kiến **tối đa 30 USD chi phí AWS gộp trong 90 ngày** trước khi trừ credit. Theo dõi riêng giọng đọc Google Cloud tùy chọn, thiết bị, các buổi thử nghiệm với người dùng và chi phí nhân sự. [Kế hoạch triển khai LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/LabelVoice_Master_Implementation_Plan_v3.md#8-ultra-low-cost-finops--90-day-us30-planning-target)
 - **Theo dõi.** Phân công người theo dõi hóa đơn. Cấu hình cảnh báo chi phí thực tế và dự báo qua AWS Budgets, đối chiếu mức sử dụng qua Cost Explorer hoặc dữ liệu thanh toán xuất ra. Theo dõi riêng hóa đơn Google Cloud nếu bật giọng đọc đám mây. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - **Duyệt dự toán.** Dùng số liệu thử nghiệm để ước tính ba mức tải thấp, dự kiến và cao. Cộng phí production và thử nghiệm trên AWS, kiểm tra hạn mức, credit, phí hỗ trợ và thuế áp dụng, sau đó cộng phần Google Cloud và chi phí thực hiện đã được duyệt để tính tổng dự án.
 
