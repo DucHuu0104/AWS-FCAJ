@@ -59,8 +59,12 @@ LabelVoice chia luồng xử lý giữa trình duyệt và các dịch vụ serv
 | Amazon Simple Storage Service (Amazon S3) | Lưu gói triển khai production trong bucket CDK bootstrap và lưu tạm tệp ZIP của Lambda thử nghiệm. |
 | AWS CloudFormation | Triển khai và quản lý các stack production và thử nghiệm do AWS CDK tạo. |
 | AWS Secrets Manager (tùy chọn) | Cung cấp khóa API Google Cloud Text-to-Speech từ secret hiện có cho hàm Speech khi đã cấu hình ARN của secret. |
+| Amazon Route 53 (tham khảo AGREEME) | Quản lý bản ghi DNS và định tuyến lưu lượng theo tên miền. |
+| Amazon Cognito (tham khảo AGREEME) | Xử lý đăng nhập và quản lý danh tính người dùng. |
+| AWS Amplify (tham khảo AGREEME) | Xây dựng, triển khai và lưu trữ ứng dụng web qua Amplify Hosting. |
+| Amazon Bedrock (tham khảo AGREEME) | Cung cấp quyền truy cập được quản lý vào các mô hình nền tảng cho AI tạo sinh. |
 
-AWS CDK là công cụ định nghĩa hạ tầng. Bảng trên phản ánh các dịch vụ và tích hợp tùy chọn trong cấu hình triển khai của repo. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
+AWS CDK là công cụ định nghĩa hạ tầng LabelVoice. Bốn dòng ghi **tham khảo AGREEME** tương ứng với bảng chi phí tham khảo ở Mục 6. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
 #### Thiết kế thành phần
 
