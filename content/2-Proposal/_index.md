@@ -162,16 +162,6 @@ The table groups the 12-week schedule in Section 5 into three work phases. For e
 | **Total hours** | Sum of the three phase estimates |
 | **Total labor cost** | Pending agreed paid hours and rates |
 
-#### Resource Contribution Distribution
-
-Record confirmed time, financial support and expenses before calculating each participant's share of the total project value.
-
-| Participant | Contribution | Share of total value |
-| --- | --- | --- |
-| Internship program | Confirm mentoring, test devices and support for participant sessions. | Based on confirmed support |
-| Student project team | Development, infrastructure, testing and documentation. Record contributed hours by phase. | Based on confirmed hours and valuation |
-| AWS | Confirm any Free Tier allowances and credits on the target account, including their expiry and eligible services. | Based on actual credits and allowances applied |
-
 #### Cost Optimization Measures
 
 - **On-device OCR and speech.** Run Tesseract OCR in the browser and use the device's speech synthesis when available. Price the optional Google Cloud voice separately.

@@ -162,16 +162,6 @@ Bảng dưới đây gộp tiến độ 12 tuần ở mục 5 thành ba giai đo
 | **Tổng số giờ** | Cộng dự toán của ba giai đoạn |
 | **Tổng chi phí nhân sự** | Chờ xác nhận số giờ có thù lao và đơn giá |
 
-#### Phân bổ đóng góp nguồn lực
-
-Ghi nhận thời gian đóng góp, hỗ trợ tài chính và chi phí đã xác nhận trước khi tính tỷ lệ đóng góp của từng bên vào tổng giá trị dự án.
-
-| Bên tham gia | Đóng góp | Tỷ lệ trong tổng giá trị |
-| --- | --- | --- |
-| Chương trình thực tập | Xác nhận hỗ trợ hướng dẫn, thiết bị và các buổi thử nghiệm với người dùng. | Theo phần hỗ trợ đã xác nhận |
-| Nhóm sinh viên thực hiện | Phát triển, xây dựng hạ tầng, kiểm thử và viết tài liệu. Ghi số giờ đóng góp theo giai đoạn. | Theo số giờ và giá trị đã xác nhận |
-| AWS | Xác nhận hạn mức Free Tier và credit trên tài khoản đích, gồm hạn dùng và các dịch vụ đủ điều kiện. | Theo credit và hạn mức thực tế được áp dụng |
-
 #### Biện pháp tối ưu chi phí
 
 - **OCR và giọng đọc trên thiết bị.** Chạy Tesseract trong trình duyệt và sử dụng giọng đọc của thiết bị khi có sẵn. Tính riêng chi phí giọng Google Cloud tùy chọn.
