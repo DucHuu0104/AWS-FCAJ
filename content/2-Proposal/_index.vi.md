@@ -144,15 +144,13 @@ Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước 
 
 #### Chi phí nhóm triển khai
 
-Đơn giá theo giờ và số giờ dưới đây lấy từ bản đề xuất tham khảo của AGREEME.
+Đơn giá theo giờ dưới đây lấy từ bản đề xuất tham khảo của AGREEME.
 
 | Vai trò | Đơn giá theo giờ (USD) |
 | --- | ---: |
 | Kiến trúc sư giải pháp | 2,30 |
 | Kỹ sư phần mềm | 0,70 |
 | Kỹ sư AI | 0,70 |
-
-Bản đề xuất tham khảo ước tính **592 giờ** làm việc với chi phí nhân sự khoảng **637,12 USD**.
 
 #### Biện pháp tối ưu chi phí
 

@@ -144,15 +144,13 @@ The table below shows the reference estimate for the earlier AGREEME project. Se
 
 #### Implementation Team Cost
 
-The following hourly rates and effort are from the AGREEME reference proposal.
+The following hourly rates are from the AGREEME reference proposal.
 
 | Role | Hourly Rate (USD) |
 | --- | ---: |
 | Solution Architect | $2.30/hour |
 | Software Engineer | $0.70/hour |
 | AI Engineer | $0.70/hour |
-
-The reference proposal estimates **592 hours** of work and approximately **$637.12** in labor costs.
 
 #### Cost Optimization Measures
 
