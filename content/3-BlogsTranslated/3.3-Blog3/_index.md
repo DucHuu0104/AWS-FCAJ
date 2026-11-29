@@ -3,12 +3,9 @@ title: "From enterprise documents to an AI chatbot: Building RAG with Amazon Bed
 menuTitle: "RAG with Amazon Bedrock"
 description: "Understand RAG with Amazon Bedrock Knowledge Bases, from document ingestion and vector search to answer generation, citations, and evaluation."
 weight: 3
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-
-**Author:** Dang Nguyen Huu Duc
 
 A large language model can answer many questions. But what happens when we ask about an organization's internal procedures, a recently updated document, or a specialized dataset?
 

@@ -2,14 +2,11 @@
 title: "Blogs Posted"
 description: "Three articles on asynchronous processing with SQS and Lambda, direct uploads with S3 presigned URLs, and RAG with Amazon Bedrock."
 weight: 3
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
 These three articles document my exploration of application design on AWS: moving tasks out of the request path, uploading files directly to S3, and building a chatbot that uses private data. Each article includes an architecture diagram and links to AWS documentation for further reading.
-
-**Author:** Dang Nguyen Huu Duc
 
 ## [Blog 1 · Amazon SQS and AWS Lambda]({{< relref "/3-BlogsTranslated/3.1-Blog1" >}})
 

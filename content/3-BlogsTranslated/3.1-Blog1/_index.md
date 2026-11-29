@@ -3,12 +3,9 @@ title: "When the backend does not need to do everything immediately: Amazon SQS 
 menuTitle: "SQS and Lambda"
 description: "Design an asynchronous backend with Amazon SQS and AWS Lambda, including retries, dead-letter queues, partial batch responses, and monitoring."
 weight: 1
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-
-**Author:** Dang Nguyen Huu Duc
 
 Imagine building an application where users upload images and an AI service analyzes their contents.
 

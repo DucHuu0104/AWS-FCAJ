@@ -3,12 +3,9 @@ title: "Upload file trực tiếp lên Amazon S3: Làm thế nào để giảm t
 menuTitle: "S3 Presigned URL"
 description: "Tải tệp trực tiếp lên Amazon S3 bằng Presigned URL, giảm tải backend và kiểm soát quyền truy cập."
 weight: 2
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-
-**Tác giả:** Dang Nguyen Huu Duc
 
 Trong quá trình tìm hiểu kiến trúc Cloud, mình nhận thấy một vấn đề khá thú vị: backend không nhất thiết phải trực tiếp tiếp nhận tất cả dữ liệu mà người dùng gửi lên hệ thống.
 

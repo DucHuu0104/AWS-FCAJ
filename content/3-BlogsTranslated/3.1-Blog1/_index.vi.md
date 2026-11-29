@@ -3,12 +3,9 @@ title: "Khi backend không cần xử lý mọi thứ ngay lập tức: Amazon S
 menuTitle: "SQS và Lambda"
 description: "Thiết kế backend xử lý bất đồng bộ với Amazon SQS và AWS Lambda, từ hàng đợi đến retry, DLQ và giám sát."
 weight: 1
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-
-**Tác giả:** Dang Nguyen Huu Duc
 
 Hãy tưởng tượng chúng ta đang xây dựng một hệ thống cho phép người dùng tải ảnh lên, sau đó sử dụng AI để phân tích nội dung của ảnh.
 

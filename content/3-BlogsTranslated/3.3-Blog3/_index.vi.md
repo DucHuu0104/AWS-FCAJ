@@ -3,12 +3,9 @@ title: "Từ tài liệu doanh nghiệp đến AI Chatbot: Xây dựng hệ th�
 menuTitle: "RAG với Amazon Bedrock"
 description: "Tìm hiểu kiến trúc RAG với Amazon Bedrock Knowledge Bases, từ đồng bộ tài liệu đến truy xuất và sinh câu trả lời."
 weight: 3
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-
-**Tác giả:** Dang Nguyen Huu Duc
 
 Một mô hình ngôn ngữ lớn có thể trả lời rất nhiều câu hỏi, nhưng điều gì sẽ xảy ra nếu chúng ta hỏi nó về quy trình nội bộ của một doanh nghiệp, nội dung của một tài liệu vừa được cập nhật hoặc một bộ dữ liệu chuyên ngành?
 

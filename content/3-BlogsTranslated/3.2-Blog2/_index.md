@@ -3,12 +3,9 @@ title: "Uploading files directly to Amazon S3: How can we reduce backend load wh
 menuTitle: "S3 Presigned URL"
 description: "Upload files directly to Amazon S3 with presigned URLs, reduce backend load, and control access without making the bucket public."
 weight: 2
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
-
-**Author:** Dang Nguyen Huu Duc
 
 While learning about cloud architecture, I noticed something interesting: the backend does not have to receive all the data that users upload.
 

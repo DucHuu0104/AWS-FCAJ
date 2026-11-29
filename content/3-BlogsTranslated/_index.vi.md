@@ -2,14 +2,11 @@
 title: "Các bài blog đã đăng"
 description: "Ba bài viết về xử lý bất đồng bộ với SQS và Lambda, tải tệp bằng S3 Presigned URL và xây dựng RAG với Amazon Bedrock."
 weight: 3
-author: "Dang Nguyen Huu Duc"
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
 Ba bài viết dưới đây ghi lại quá trình mình tìm hiểu cách thiết kế ứng dụng trên AWS: tách tác vụ khỏi luồng xử lý request, tải tệp trực tiếp lên S3 và xây dựng chatbot sử dụng dữ liệu riêng. Mỗi bài có sơ đồ kiến trúc và liên kết đến tài liệu AWS để tham khảo thêm.
-
-**Tác giả:** Dang Nguyen Huu Duc
 
 ## [Blog 1 · Amazon SQS và AWS Lambda]({{< relref "/3-BlogsTranslated/3.1-Blog1" >}})
 
