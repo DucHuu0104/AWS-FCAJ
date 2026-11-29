@@ -118,6 +118,38 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 ### 6. Budget Estimation
 
+#### Infrastructure Costs (per month)
+
+The table below shows the reference estimate for the earlier AGREEME project. See **Unit prices and calculation details** below for the LabelVoice estimate.
+
+| Service | Monthly Cost (USD) | 12-Month Cost (USD) |
+| --- | ---: | ---: |
+| Amazon S3 | $1.80 | $21.60 |
+| Amazon API Gateway | $0.05 | $0.60 |
+| Amazon DynamoDB | $4.02 | $48.24 |
+| AWS Secrets Manager | $1.08 | $12.96 |
+| Amazon Route 53 | $2.04 | $24.48 |
+| Amazon Cognito | $1.00 | $12.00 |
+| AWS Amplify | $16.25 | $195.00 |
+| Amazon CloudWatch | $0.53 | $6.36 |
+| Amazon Bedrock | $1.13 | $13.56 |
+| Amazon Lambda | $0.01 | $0.12 |
+| **Total** | **$27.91/month** | **$334.92/12 months** |
+
+[AGREEME estimate in AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
+
+#### Implementation Team Cost
+
+The following hourly rates and effort are from the AGREEME reference proposal.
+
+| Role | Hourly Rate (USD) |
+| --- | ---: |
+| Solution Architect | $2.30/hour |
+| Software Engineer | $0.70/hour |
+| AI Engineer | $0.70/hour |
+
+The reference proposal estimates **592 hours** of work and approximately **$637.12** in labor costs.
+
 #### Resource Investment Time Estimation
 
 The table groups the 12-week schedule in Section 5 into three work phases. For each phase, sum the hours agreed with each contributor. Use the agreed paid hours and rates to calculate labor cost.

@@ -118,6 +118,38 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 ### 6. Ước tính ngân sách
 
+#### Chi phí hạ tầng theo tháng
+
+Bảng dưới đây là dự toán tham khảo của dự án AGREEME trước đây. Dự toán của LabelVoice nằm ở mục **Đơn giá và cách tính chi tiết** bên dưới.
+
+| Dịch vụ | Chi phí tháng (USD) | Chi phí 12 tháng (USD) |
+| --- | ---: | ---: |
+| Amazon S3 | 1,80 | 21,60 |
+| Amazon API Gateway | 0,05 | 0,60 |
+| Amazon DynamoDB | 4,02 | 48,24 |
+| AWS Secrets Manager | 1,08 | 12,96 |
+| Amazon Route 53 | 2,04 | 24,48 |
+| Amazon Cognito | 1,00 | 12,00 |
+| AWS Amplify | 16,25 | 195,00 |
+| Amazon CloudWatch | 0,53 | 6,36 |
+| Amazon Bedrock | 1,13 | 13,56 |
+| Amazon Lambda | 0,01 | 0,12 |
+| **Tổng cộng** | **27,91 USD/tháng** | **334,92 USD/12 tháng** |
+
+[Dự toán AGREEME trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=6af211cf355aa8c5fdea086c5c93f422e7345f19)
+
+#### Chi phí nhóm triển khai
+
+Đơn giá theo giờ và số giờ dưới đây lấy từ bản đề xuất tham khảo của AGREEME.
+
+| Vai trò | Đơn giá theo giờ (USD) |
+| --- | ---: |
+| Kiến trúc sư giải pháp | 2,30 |
+| Kỹ sư phần mềm | 0,70 |
+| Kỹ sư AI | 0,70 |
+
+Bản đề xuất tham khảo ước tính **592 giờ** làm việc với chi phí nhân sự khoảng **637,12 USD**.
+
 #### Ước tính thời gian thực hiện
 
 Bảng dưới đây gộp tiến độ 12 tuần ở mục 5 thành ba giai đoạn. Với mỗi giai đoạn, cộng số giờ đã thống nhất với từng người tham gia. Chi phí nhân sự tính từ số giờ có thù lao và đơn giá đã thống nhất.
