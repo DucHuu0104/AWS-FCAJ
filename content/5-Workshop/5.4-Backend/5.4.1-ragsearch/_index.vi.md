@@ -36,9 +36,7 @@ py -3 -m labelvoice.server
 
 Host `.net` là staging mặc định của adapter, phù hợp kiểm tra tích hợp. Để tra catalogue production trong một lượt thử local có chủ ý, đổi biến `LABELVOICE_OFF_BASE_URL` thành `https://world.openfoodfacts.org` sau khi rà soát yêu cầu sử dụng và ghi nguồn, rồi khởi động lại server. Email liên hệ được đưa vào User-Agent.
 
-Chụp mã vạch của sản phẩm bạn có, nhập đúng dãy số vào app và so sánh tên/biến thể bao bì. Nếu nguồn thiếu sản phẩm hoặc trường thông tin, chuyển sang đọc ảnh nhãn.
-
-Cache và quota local nằm trong RAM. Đọc lại cùng mã giúp kiểm tra đường cache, nhưng khởi động lại server sẽ mất trạng thái này. Production dùng DynamoDB để chia sẻ trạng thái.
+Nhập đúng mã vạch trên bao bì và kiểm tra tên cùng biến thể mà ứng dụng trả về. Nếu thiếu sản phẩm hoặc trường thông tin, chuyển sang đọc ảnh nhãn. Bộ nhớ đệm và hạn mức trên máy local nằm trong RAM và được đặt lại khi khởi động lại server. Môi trường AWS chia sẻ trạng thái qua DynamoDB.
 
 ## 3. Đọc nguồn và trạng thái từng mục
 

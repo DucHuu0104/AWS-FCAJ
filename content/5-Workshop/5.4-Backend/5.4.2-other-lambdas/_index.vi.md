@@ -31,16 +31,14 @@ Thử một ảnh chữ rõ và một ảnh cong hoặc phản sáng. Ghi lại 
 
 Giữ `LABELVOICE_GOOGLE_TTS_ENABLED=false` ở server local. Trên giao diện, chọn nghe tóm tắt hoặc từng mục có nội dung. Thử lần lượt đọc, tạm dừng, tiếp tục, nghe lại, đổi tốc độ và dừng.
 
-Trong Network, lượt nghe bằng thiết bị dùng Web Speech API. Bản chép ảnh có nút nghe riêng đi qua đường đọc trên thiết bị. Nếu thiếu giọng tiếng Việt, kiểm tra cài đặt voice của hệ điều hành và thử trên thiết bị khác.
+Giọng đọc trên thiết bị dùng Web Speech API. Nút đọc bản chép từ ảnh cũng dùng giọng của thiết bị. Nếu thiếu giọng tiếng Việt, kiểm tra cài đặt giọng đọc của hệ điều hành và thử trên thiết bị khác.
 
 > **Ảnh cần bổ sung LV-11**  
 > Chụp nút điều khiển âm thanh, tốc độ đọc và một mục đang nghe. Gợi ý tệp `5-4-speech-controls.png`.
 
 ## 4. Google TTS local tùy chọn
 
-Cấu hình này dùng Google Application Default Credentials. Cần có dự án Google Cloud đã bật API Text-to-Speech và billing.
-
-Từ thư mục gốc LabelVoice trong PowerShell.
+Giọng đọc Google trên máy local dùng Application Default Credentials. Chuẩn bị dự án Google Cloud đã bật API Text-to-Speech và tính năng thanh toán, rồi chạy lệnh sau trong PowerShell từ thư mục gốc của repo.
 
 ```powershell
 py -3 -m pip install -r backend/requirements-tts.txt
@@ -59,7 +57,7 @@ Trên AWS production, speech Lambda dùng khóa API từ Secrets Manager theo b�
 
 Mở Network, xóa danh sách request, chọn một ảnh và chạy OCR. Kiểm tra không có request upload file ảnh. Khi thực hiện lookup, request chứa GTIN. Khi dùng cloud speech, request chứa văn bản được đọc.
 
-## Checkpoint
+## Tiêu chí hoàn thành
 
 Ghi kết quả hai ảnh OCR, một lượt nghe bằng thiết bị và tình trạng Google TTS nếu đã thử. Với ảnh lỗi, ghi lại thông báo và cách phục hồi thay vì chỉ chụp kết quả thành công.
 

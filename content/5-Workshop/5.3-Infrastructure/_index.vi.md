@@ -11,8 +11,6 @@ pre: " <b> 5.3 </b> "
 
 ## 1. Đọc các file hạ tầng
 
-Mở các file sau trong trình soạn thảo.
-
 | File | Nội dung cần tìm |
 | --- | --- |
 | `infra/cdk/bin/labelvoice.js` | Account, region, biến bật stack và kiểm tra tài khoản production |
@@ -64,7 +62,7 @@ Mở `infra/cdk/cdk.out/LabelVoiceTrial.template.json`. Account và bucket trong
 
 ## 4. Kiểm tra trên Console sau khi trial chạy
 
-Trong cửa sổ thử điện thoại của bài 5.5.1, mở CloudFormation, chọn `LabelVoiceTrial` và xem **Resources**, **Outputs**, **Events**. Ghi lại API URL, tên bảng thực tế và S3 bucket tạm từ terminal. Tên construct trong CDK được CloudFormation chuyển thành tên tài nguyên vật lý.
+Trong phiên thử trên điện thoại ở bài 5.5.1, mở **CloudFormation → LabelVoiceTrial** và xem **Resources**, **Outputs** và **Events**. Ghi lại URL của API, tên bảng thực tế và tên bucket tạm. CloudFormation tạo tên tài nguyên vật lý từ các construct của CDK.
 
 Tiếp tục với [gói mã và S3](5.3.1-Amazon-S3-Bucket/), sau đó [DynamoDB và quota](5.3.2-DynamoDB/).
 

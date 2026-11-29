@@ -30,15 +30,10 @@ Người dùng có thể sử dụng đường dẫn này để gửi file trự
 Một kiến trúc Serverless sử dụng Presigned URL có thể hoạt động như sau:
 
 1. Người dùng đăng nhập và lựa chọn file cần upload.
-
 2. Frontend gửi yêu cầu đến Amazon API Gateway, kèm theo thông tin như tên file, định dạng và kích thước dự kiến.
-
 3. AWS Lambda xác thực quyền truy cập, tạo Object Key riêng và sử dụng AWS SDK để sinh Presigned URL.
-
 4. Backend trả đường dẫn đã ký về frontend.
-
 5. Frontend sử dụng `HTTP PUT` để upload file trực tiếp lên Amazon S3.
-
 6. Sau khi file được lưu thành công, S3 Event Notification có thể kích hoạt một Lambda khác để kiểm tra file, xử lý ảnh hoặc cập nhật thông tin vào database.
 
 Trong kiến trúc này, backend đóng vai trò cấp quyền và điều phối, thay vì trở thành nơi trung chuyển toàn bộ nội dung file.
@@ -54,13 +49,9 @@ Presigned URL giúp tránh việc cung cấp AWS Credentials cho người dùng,
 Có một số nguyên tắc mình cho rằng cần được chú ý:
 
 - **Giới hạn thời gian sử dụng:** Chỉ cấp URL trong khoảng thời gian vừa đủ để hoàn thành thao tác upload, chẳng hạn 5 phút đối với file nhỏ. URL cũng có thể hết hạn sớm hơn nếu thông tin xác thực dùng để ký không còn hiệu lực.
-
 - **Sử dụng Object Key duy nhất:** Có thể kết hợp User ID và UUID để giảm nguy cơ người dùng ghi đè file của nhau.
-
 - **Áp dụng Least Privilege:** IAM Role của Lambda chỉ nên có quyền trên bucket và prefix thực sự cần thiết.
-
 - **Không công khai bucket:** Không cần tắt S3 Block Public Access chỉ để sử dụng Presigned URL.
-
 - **Kiểm tra file sau khi upload:** Không nên tin tưởng hoàn toàn vào tên file hoặc `Content-Type` do frontend cung cấp.
 
 Một điểm đặc biệt cần lưu ý là Presigned URL không mặc định chỉ được sử dụng một lần. Người sở hữu URL có thể tiếp tục sử dụng nó trong thời gian còn hiệu lực.
@@ -96,9 +87,6 @@ Thay vì mở rộng backend để tiếp nhận ngày càng nhiều dữ liệu
 ## Tài liệu tham khảo
 
 - [Tải lên và tải xuống với Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
-
 - [Tải đối tượng lên S3 bằng Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html)
-
 - [Conditional Writes trong Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
-
 - [Cấu hình CORS cho Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html)

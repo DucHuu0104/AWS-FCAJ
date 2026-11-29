@@ -1,5 +1,5 @@
 ---
-title: "Overview"
+title: "Tổng quan"
 weight: 1
 chapter: false
 pre: " <b> 5.1 </b> "
@@ -46,7 +46,7 @@ Sơ đồ dùng chung với Proposal. Các thành phần trong sơ đồ đượ
 
 Trial dùng dữ liệu giả lập. Việc tra cứu sản phẩm thật thuộc luồng OFF local được bật có chủ ý hoặc môi trường production đã cấu hình.
 
-## Checkpoint
+## Tiêu chí hoàn thành
 
 Giải thích được ảnh xử lý ở đâu, khi nào văn bản đi đến nhà cung cấp giọng đọc, và khi nào một kết quả được hiển thị là thiếu hoặc chưa xác minh. Xác định được môi trường đang chạy từ `GET /v1/health`.
 

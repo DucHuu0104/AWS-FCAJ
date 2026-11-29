@@ -5,16 +5,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian thực tập tại Amazon Web Services Vietnam vị trí FCJ Cloud Intern từ 21/09/2026 đến 14/12/2026, em đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
+Trong kỳ thực tập ở vị trí FCJ Cloud Intern tại Amazon Web Services Vietnam từ 21/09/2026 đến 14/12/2026, em đã có cơ hội củng cố kỹ năng kỹ thuật và áp dụng kiến thức ở trường vào môi trường làm việc chuyên nghiệp. Em tham gia chương trình đào tạo điện toán đám mây được tổ chức theo lộ trình, mô phỏng trách nhiệm và trải nghiệm làm việc của một nhân viên toàn thời gian. Chương trình giúp em nắm vững kiến thức nền tảng về các dịch vụ AWS và hạ tầng đám mây, sau đó thực hành hiện đại hóa ứng dụng và tích hợp AI tạo sinh vào các giải pháp thực tế. Nhờ đó, em hiểu rõ hơn cách vận dụng lý thuyết vào công việc trong ngành.
 
-Em đã có cơ hội trải nghiệm một lộ trình bài bản và đầy đủ, tương tự như đối với nhân sự chính thức. Chương trình bắt đầu từ việc tìm hiểu các kiến thức nền tảng về AWS và xây dựng cơ sở hạ tầng, sau đó mở rộng sang thực hành hiện đại hóa ứng dụng và áp dụng generative AI vào các bài toán thực tế.
+Trong quá trình thực tập, em đã hiểu rõ hơn cách tổ chức tài nguyên AWS, quản lý quyền truy cập và vận hành hạ tầng đám mây. Kiến thức và kỹ năng tích lũy được là nền tảng để em tiếp tục phát triển chuyên môn và áp dụng vào công việc sau này.
 
-Trong suốt quá trình thực tập, em đã xây dựng được nền tảng vững chắc về cách AWS tổ chức tài nguyên, quản lý quyền truy cập và vận hành hạ tầng trên nền tảng cloud. Những kiến thức này giúp em có cái nhìn tổng thể và làm cơ sở quan trọng cho việc học tập, nghiên cứu và ứng dụng trong tương lai.  
-
-Trong quá trình thực tập, em nhận thấy bản thân có tinh thần chủ động, trách nhiệm và thái độ làm việc nghiêm túc. Em có khả năng học hỏi khá tốt, sẵn sàng tiếp thu phản hồi và phối hợp hiệu quả với các thành viên trong nhóm. Bên cạnh đó, em ý thức được rằng kiến thức và kỹ năng chuyên môn của mình vẫn còn hạn chế và cần tiếp tục trau dồi để đáp ứng tốt hơn yêu cầu công việc.
-
-Để phản ánh một cách khách quan quá trình thực tập, em xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
-
+Em tự đánh giá kỳ thực tập theo các tiêu chí dưới đây.
 
 | STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
@@ -23,16 +18,16 @@ Trong quá trình thực tập, em nhận thấy bản thân có tinh thần ch�
 | 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ☐    | ✅    | ☐       |
 | 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ☐    | ✅    | ☐       |
 | 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ✅    | ☐    |  ☐      |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ✅    | ☐    | ☐       |
+| 6   | **Tinh thần cầu tiến**              | Sẵn sàng tiếp thu phản hồi và cải thiện bản thân                                                 | ✅    | ☐    | ☐       |
 | 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐    | ✅    | ☐       |
 | 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅    | ☐    | ☐       |
 | 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅    | ☐    | ☐       |
 | 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐    | ✅    | ☐       |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅    | ☐    | ☐       |
+| 11  | **Đóng góp cho dự án/nhóm**         | Hiệu quả công việc, ý tưởng mới và sự ghi nhận từ nhóm                                           | ✅    | ☐    | ☐       |
 | 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅    | ☐    | ☐       |
 
 ### Cần cải thiện
 
-* Củng cố và mở rộng kiến thức chuyên môn, tăng khả năng áp dụng vào thực tế.
-* Nâng cao kỹ năng sử dụng các công cụ, công nghệ phục vụ cho công việc.
-* Cải thiện khả năng giao tiếp và trình bày các vấn đề mang tính chuyên môn.
+* Đào sâu kiến thức chuyên môn và kỹ thuật, đồng thời nâng cao khả năng áp dụng vào các nhiệm vụ thực tế.
+* Cải thiện tư duy phân tích và kỹ năng giải quyết vấn đề khi xử lý các khó khăn kỹ thuật.
+* Sử dụng thành thạo hơn các công cụ, công nghệ và dịch vụ đám mây phục vụ công việc trong ngành.

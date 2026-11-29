@@ -32,15 +32,15 @@ pre: " <b> 4.1. </b> "
 ### **Thực hành với thử thách AI Agent**
 
 * Bài tập có mentor hướng dẫn kết hợp việc viết prompt, sử dụng kho tri thức và kỹ thuật tạo sinh có hỗ trợ truy xuất (RAG) trên AWS.
-* Kho tri thức chứa tài liệu tham khảo.
-* Bước truy xuất chọn đoạn có liên quan đến câu hỏi.
-* Prompt hướng dẫn mô hình sử dụng đoạn đó để trả lời.
-* Khi cùng phân tích các bài thử thách, em thấy việc tách ba khâu này có ý nghĩa thực tế: nếu câu trả lời sai, nhóm đã có từng điểm cụ thể để kiểm tra trước khi sửa nguyên mẫu.
+* Mỗi thành phần đảm nhiệm một bước trong quá trình tạo câu trả lời.
+* Kho tri thức cung cấp tài liệu tham khảo, bước truy xuất chọn đoạn liên quan đến câu hỏi, còn prompt hướng dẫn mô hình sử dụng đoạn đó để trả lời.
+* Qua các bài thử thách, em thấy việc tách ba khâu giúp nhóm xác định từng điểm cần kiểm tra khi câu trả lời sai, trước khi sửa nguyên mẫu.
 
 #### **Phân biệt lỗi truy xuất tài liệu với lỗi trong prompt**
 
 * Nếu trợ lý trả lời sai về thời lượng mùa thi, bước đầu tiên của em là xem nó đã nhận được đoạn tài liệu nào.
-* Thông báo về buổi khai mạc chỉ mô tả một sự kiện, còn thông báo về mùa thi mô tả cả chương trình.
+* Thông báo về buổi khai mạc mô tả một sự kiện.
+* Thông báo về mùa thi mô tả cả chương trình.
 * Nếu hệ thống lấy nhầm tài liệu, em sẽ kiểm tra cách đặt nhãn và cách chọn đoạn văn.
 * Nếu mô hình đã nhận đúng đoạn mà vẫn nhầm hai khái niệm, em sẽ sửa hướng dẫn trong prompt để làm rõ phạm vi câu hỏi.
 * Cách kiểm tra này giúp em biết thay đổi nào thực sự cải thiện kết quả.
@@ -78,7 +78,8 @@ pre: " <b> 4.1. </b> "
 
 * Phần hỏi đáp đề cập đến nghề nghiệp trong lĩnh vực Cloud, chứng chỉ và thử thách Buildrathon.
 * Người tham dự cũng có cơ hội trao đổi trực tiếp với đội ngũ tuyển dụng của CMC Global và tìm đồng đội.
-* Với em, một nguyên mẫu nhỏ còn là chất liệu cho cuộc trao đổi chuyên môn: em có thể chỉ ra phần việc mình đảm nhận, giải thích một quyết định kỹ thuật và đưa ra căn cứ khiến mình điều chỉnh quyết định đó.
+* Với em, phần trao đổi cho thấy bài thực hành kỹ thuật còn có giá trị khi chia sẻ kinh nghiệm làm việc.
+* Một nguyên mẫu nhỏ giúp em trình bày cụ thể phần mình đóng góp, lựa chọn kỹ thuật đã thực hiện và căn cứ khiến em thay đổi lựa chọn đó.
 
 ## **Những Gì Học Được**
 
@@ -90,10 +91,14 @@ pre: " <b> 4.1. </b> "
 
 ## **Ứng Dụng Vào Công Việc**
 
-* Áp dụng AI-DLC vào quy trình hiện tại để giảm thời gian lập kế hoạch, thiết kế và review.  
-* Sử dụng Amazon Q Developer để tăng tốc coding, kiến trúc và test.  
-* Dùng KIRO cho các dự án yêu cầu xây nhanh prototype hoặc tính trực quan cao.  
-* Thiết lập workflow rõ ràng \+ ghi lại reasoning để đảm bảo kiểm soát chất lượng khi AI tham gia sâu vào SDLC.
+* Áp dụng AI-DLC vào quy trình hiện tại để giảm thời gian lập kế hoạch, thiết kế và rà soát.
+
+* Sử dụng Amazon Q Developer để đẩy nhanh việc viết mã, thiết kế kiến trúc và kiểm thử.
+
+* Dùng KIRO cho các dự án cần tạo nguyên mẫu nhanh hoặc trình bày trực quan.
+
+* Xác định quy trình rõ ràng và ghi lại lý do của từng quyết định để kiểm soát chất lượng khi AI tham gia sâu vào vòng đời phát triển phần mềm.
+
 * Thử xây dựng AI Agent hỗ trợ CNTT nội bộ có thể trả lời từ tài liệu đã phê duyệt và hỏi xác nhận trước khi gửi phiếu. So sánh các cấu hình mô hình trên cùng bộ ca kiểm thử trước khi mở rộng nguyên mẫu.
 
 ## **Trải Nghiệm Trong Sự Kiện**

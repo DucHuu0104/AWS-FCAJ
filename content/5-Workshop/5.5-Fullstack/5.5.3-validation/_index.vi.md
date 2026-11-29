@@ -57,9 +57,7 @@ Trong Developer Tools trên desktop có thể xem **Application → Manifest**, 
 > **Ảnh cần bổ sung LV-22**  
 > Chụp so sánh hai bản ghi hoặc file TXT có nguồn/trạng thái. Gợi ý tệp `5-5-compare-export.png`.
 
-## 6. Mẫu ghi nhận kết quả
-
-Điền kết quả thực tế vào bảng sau khi thử.
+## 6. Ghi nhận kết quả thực tế
 
 | Tác vụ | Thiết bị | Hoàn thành | Thời gian | Hỗ trợ cần thiết hoặc lỗi |
 | --- | --- | --- | --- | --- |

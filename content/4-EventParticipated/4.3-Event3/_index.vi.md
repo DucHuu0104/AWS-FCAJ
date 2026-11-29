@@ -5,8 +5,9 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-**Thời gian:** Thứ Bảy, ngày 14 tháng 11 năm 2026, 9AM - 12AM
 **Địa điểm:** AWS Event Hall, tầng 26, Bitexco Tower, TP. Hồ Chí Minh
+
+**Thời gian:** 9AM - 12AM, Thứ Bảy, ngày 14 tháng 11 năm 2026
 
 ## **Mục tiêu sự kiện**
 
@@ -63,7 +64,7 @@ Với **AgentCore Observability** trên **Amazon CloudWatch**, dấu vết của
 
 ## **Trải nghiệm sự kiện**
 
-Đây là một trong những workshop AI mang tính **thực hành cao nhất** mà tôi từng tham dự.  
+Đây là một trong những workshop AI có nhiều hoạt động thực hành nhất mà tôi từng tham dự.\
 Phần trình diễn **trợ lý CNTT trên Amazon Bedrock AgentCore** giúp tôi liên hệ các khái niệm GenAI với tình huống xử lý yêu cầu hỗ trợ CNTT của nhân viên.
 
 * Điều hữu ích nhất là thấy cách trợ lý AI chia yêu cầu CNTT thành từng bước và dùng các công cụ được cấp để xử lý.  
@@ -73,7 +74,7 @@ Phần trình diễn **trợ lý CNTT trên Amazon Bedrock AgentCore** giúp tô
 ## **Kết luận chính**
 
 * **RAG là cầu nối giữa GenAI và dữ liệu doanh nghiệp**: giúp AI truy cập tri thức nội bộ mà không cần tái huấn luyện tốn kém.  
-* **Prompt engineering vừa là nghệ thuật vừa là kỹ năng kỹ thuật**: cần luyện tập thường xuyên để đạt hiệu quả cao.  
+* **Thiết kế prompt cần cả sự sáng tạo lẫn phương pháp.** Những thay đổi nhỏ có thể làm kết quả khác đi đáng kể.
 * **An toàn & bảo mật AI là yếu tố bắt buộc**: Guardrails nên là thành phần đầu tiên trong quá trình xây dựng ứng dụng GenAI, không phải phần bổ sung sau cùng.
 
 ### **Một số hình ảnh tại sự kiện**

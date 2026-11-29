@@ -33,8 +33,6 @@ Phần này nối hành vi người dùng với các file xử lý trong repo. W
 | `google_tts.py` | Gọi nhà cung cấp giọng đọc |
 | `web/sw.js` | Cache giao diện và tài nguyên OCR của PWA |
 
-## Dữ liệu thực hành
-
 Dùng fixture `000000000000` cho luồng mặc định và trial. Để đọc dữ liệu thật ở local, bật OFF theo bài 5.4.1 với email liên hệ thực tế. Ghi lại môi trường và nguồn trong từng ảnh kết quả.
 
 > **Ảnh cần bổ sung LV-07**  

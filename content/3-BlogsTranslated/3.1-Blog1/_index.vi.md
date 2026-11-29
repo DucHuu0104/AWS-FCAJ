@@ -22,7 +22,6 @@ Thay vì yêu cầu backend thực hiện ngay một tác vụ, backend có th�
 SQS có hai loại hàng đợi chính:
 
 - **Standard Queue:** Phù hợp với hệ thống cần khả năng xử lý lớn và không yêu cầu thứ tự tuyệt đối giữa các message.
-
 - **FIFO Queue:** Phù hợp với các nghiệp vụ cần duy trì thứ tự xử lý trong từng nhóm message, đồng thời hỗ trợ cơ chế chống gửi trùng.
 
 Điểm mình thấy đáng chú ý là hàng đợi không làm cho từng tác vụ AI chạy nhanh hơn, nhưng giúp hệ thống quản lý khối lượng công việc tốt hơn khi lượng request tăng đột biến.
@@ -34,15 +33,10 @@ Giả sử hệ thống cần phân tích ảnh bằng AI sau khi người dùng
 Luồng hoạt động có thể được thiết kế như sau:
 
 1. Người dùng gửi yêu cầu phân tích ảnh thông qua Amazon API Gateway.
-
 2. Lambda tiếp nhận yêu cầu, tạo mã định danh cho tác vụ (Job ID), lưu trạng thái ban đầu trong Amazon DynamoDB và gửi message chứa Job ID cùng vị trí ảnh trên Amazon S3 đến Amazon SQS.
-
 3. API trả về `HTTP 202 Accepted` cùng với Job ID.
-
 4. Lambda Event Source Mapping đọc các message từ SQS và gọi Worker Lambda để xử lý.
-
 5. Worker Lambda lấy ảnh từ Amazon S3, gọi dịch vụ AI và lưu kết quả vào Amazon DynamoDB.
-
 6. Người dùng sử dụng Job ID để kiểm tra trạng thái và nhận kết quả qua API tra cứu. API cần kiểm tra quyền truy cập của người dùng đối với tác vụ tương ứng.
 
 Nếu tại một thời điểm có hàng nghìn yêu cầu, các message có thể nằm trong hàng đợi để được xử lý dần theo khả năng của hệ thống.
@@ -80,11 +74,8 @@ Một message có khả năng được xử lý nhiều lần. Vì vậy, logic 
 Khi triển khai hệ thống, mình sẽ ưu tiên theo dõi một số chỉ số trên Amazon CloudWatch:
 
 - `ApproximateNumberOfMessagesVisible`: Số lượng message đang chờ xử lý.
-
 - `ApproximateAgeOfOldestMessage`: Thời gian chờ của message cũ nhất.
-
 - **Lambda Errors:** Số lần thực thi Lambda gặp lỗi.
-
 - **Lambda Throttles:** Số lần Lambda bị giới hạn thực thi.
 
 Ngoài ra, có thể giới hạn concurrency của Worker để tránh tạo quá nhiều kết nối đến database hoặc dịch vụ AI cùng lúc.
@@ -98,9 +89,6 @@ SQS và Lambda là một sự kết hợp đáng cân nhắc đối với các h
 ## Tài liệu tham khảo
 
 - [Sử dụng AWS Lambda với Amazon SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
-
 - [Cấu hình SQS event source mapping](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html)
-
 - [Xử lý lỗi và phản hồi từng phần của batch](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
-
 - [Cấu hình khả năng mở rộng cho SQS event source mapping](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html)

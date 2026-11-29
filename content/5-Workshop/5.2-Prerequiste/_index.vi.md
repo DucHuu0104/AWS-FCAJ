@@ -18,7 +18,7 @@ pre: " <b> 5.2 </b> "
 
 Cài các công cụ từ nguồn chính thức. Trong repo, `infra/cdk/package-lock.json` ghim các gói CDK. Python Lambda hiện dùng runtime 3.14, ARM64. Ghi lại phiên bản Python local khi nộp kết quả.
 
-## 2. Clone và kiểm tra cấu trúc
+## 2. Sao chép mã nguồn
 
 Chạy trong PowerShell tại thư mục bạn muốn chứa mã nguồn.
 
@@ -29,17 +29,10 @@ git rev-parse HEAD
 Get-ChildItem
 ```
 
-| Đường dẫn | Nội dung |
-| --- | --- |
-| `backend/src/labelvoice/` | API, xử lý nguồn và các Lambda handler |
-| `backend/src/labelvoice/web/` | HTML, CSS, JavaScript và thư viện OCR đã đóng gói |
-| `backend/tests/` | Kiểm thử backend và các kịch bản trình duyệt |
-| `infra/cdk/` | Production/trial stack và kiểm thử template |
-| `scripts/aws_trial.sh` | Triển khai, smoke test và dọn trial |
-| `docs/` | Sơ đồ, phạm vi chức năng và kế hoạch xác thực |
+Các thư mục chính gồm `backend/src/labelvoice/` chứa các handler Python, thư mục con `web/` chứa PWA, cùng với `backend/tests/`, `infra/cdk/`, `scripts/` và `docs/`.
 
 > **Ảnh cần bổ sung LV-02**  
-> Chụp terminal hiển thị commit đang sử dụng và các thư mục `backend`, `infra`, `scripts`, `docs`. Gợi ý tệp `5-2-repository.png`.
+> Chụp terminal hiển thị commit và các thư mục trong repo. Gợi ý tệp `5-2-repository.png`.
 
 ## 3. Chạy website local
 

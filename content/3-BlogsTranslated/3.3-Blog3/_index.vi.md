@@ -34,25 +34,17 @@ Có thể chia kiến trúc thành hai luồng độc lập.
 ### Luồng thứ nhất – Data Ingestion
 
 1. Tài liệu PDF, TXT hoặc các định dạng được hỗ trợ được lưu trữ trong Amazon S3.
-
 2. Amazon Bedrock Knowledge Bases tiếp nhận dữ liệu thông qua quá trình đồng bộ.
-
 3. Tài liệu được phân tích và chia thành những đoạn nhỏ, gọi là chunk.
-
 4. Embedding Model chuyển nội dung các chunk thành vector biểu diễn ngữ nghĩa.
-
 5. Các vector cùng thông tin liên quan được lập chỉ mục trong Vector Store, chẳng hạn Amazon OpenSearch Serverless.
 
 ### Luồng thứ hai – Retrieval and Generation
 
 1. Người dùng gửi câu hỏi thông qua giao diện Chatbot.
-
 2. Backend gọi Amazon Bedrock Knowledge Bases.
-
 3. Hệ thống truy xuất các đoạn tài liệu liên quan từ Vector Store.
-
 4. Câu hỏi và ngữ cảnh được cung cấp cho Foundation Model.
-
 5. Mô hình tạo câu trả lời dựa trên thông tin được truy xuất và trả về các trích dẫn nguồn tương ứng khi sử dụng API hỗ trợ.
 
 Hai luồng này không nhất thiết phải chạy cùng lúc. Tài liệu có thể được xử lý trước, còn quá trình truy xuất diễn ra khi người dùng đặt câu hỏi.
@@ -114,11 +106,7 @@ Một Chatbot hữu ích không nhất thiết phải biết mọi thứ, nhưng
 ## Tài liệu tham khảo
 
 - [Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html)
-
 - [Truy xuất dữ liệu từ Knowledge Base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html)
-
 - [Chiến lược chia đoạn tài liệu](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html)
-
 - [Đồng bộ dữ liệu với Knowledge Base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html)
-
 - [Truy vấn và sinh câu trả lời từ dữ liệu truy xuất](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html)

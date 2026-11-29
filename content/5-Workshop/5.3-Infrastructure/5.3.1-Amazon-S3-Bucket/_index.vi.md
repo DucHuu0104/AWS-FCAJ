@@ -27,9 +27,7 @@ Trong bài thực hành, chạy các bước này thông qua script ở phần 5
 
 ## 3. Kiểm tra bucket khi trial còn hoạt động
 
-Trong S3 Console cùng region, tìm đúng tên bucket vừa in ở terminal. Xem **Permissions** để xác nhận Block Public Access, **Properties** để xem encryption và **Objects** để thấy gói ZIP.
-
-Trong Git Bash thứ hai, điền tên bucket và profile đúng của lượt chạy.
+Tìm đúng bucket trong S3 Console và xem các thẻ **Permissions**, **Properties** và **Objects**. Trong terminal Git Bash thứ hai, dùng cùng profile và tên bucket được in ở terminal chạy thử.
 
 ```bash
 read -r -p "Temporary bucket name: " LV_TRIAL_BUCKET
@@ -48,7 +46,7 @@ Kiểm tra kích thước object lớn hơn 0 và `ServerSideEncryption=AES256`.
 
 Khi trial kết thúc bình thường, trap cleanup xóa stack, object ZIP và bucket tạm. Nếu script bị tắt đột ngột, cần kiểm tra cả stack và bucket theo bài 5.6. Lệnh `destroy` của script chỉ dọn stack, còn bucket tạm từ lượt cũ cần được kiểm tra riêng.
 
-Ở production, `Code.fromAsset` để CDK đóng gói mã và quản lý việc xuất bản asset qua môi trường bootstrap. Ghi lại tài nguyên production theo stack tương ứng.
+Ở production, `Code.fromAsset` và các tài nguyên CDK bootstrap được dùng để xuất bản gói mã.
 
 ## Checkpoint và xử lý lỗi
 

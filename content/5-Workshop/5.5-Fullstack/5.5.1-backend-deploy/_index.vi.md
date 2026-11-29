@@ -36,17 +36,7 @@ Nếu Node chưa có trong PATH của Git Bash, đặt `LV_NODE_DIR` tới thư 
 bash scripts/aws_trial.sh trial
 ```
 
-Script thực hiện theo thứ tự sau.
-
-1. Đọc account từ profile, tạo bucket S3 tạm và đóng gói mã.
-2. Synth template trial và kiểm tra kích thước template.
-3. Tạo change set kiểu CREATE, đối chiếu allowlist 18 resource.
-4. Thực thi change set và đợi stack tạo xong.
-5. Seed bản ghi fixture, gọi các endpoint và kiểm tra header.
-6. Chạy Chromium smoke qua `scripts/smoke_browser.mjs`.
-7. Dọn fixture, stack và bucket qua trap cleanup.
-
-Các bước này tạo tài nguyên AWS có tính phí. Script trả mã thoát khác 0 khi kiểm tra hoặc cleanup không đạt.
+Script xác định tài khoản AWS, tạo bucket S3 riêng tư để lưu gói mã, tạo template và đối chiếu change set kiểu CREATE với danh sách 18 tài nguyên được phép. Sau đó script triển khai stack, nạp dữ liệu mẫu, chạy kiểm tra HTTP và trình duyệt rồi dọn tài nguyên qua cơ chế xử lý khi thoát. Tài nguyên có thể phát sinh phí trong thời gian tồn tại.
 
 | Kiểm tra tự động | Kỳ vọng |
 | --- | --- |
@@ -57,6 +47,8 @@ Các bước này tạo tài nguyên AWS có tính phí. Script trả mã thoát
 | `/v1/products/4006381333931` | HTTP 404, `LOCAL_DEMO_NOT_FOUND` |
 | Trang chính | Có Content-Security-Policy mong đợi |
 | Kết thúc | In xác nhận xóa stack và bucket tạm |
+
+Script trả mã lỗi nếu bước kiểm tra hoặc dọn tài nguyên thất bại.
 
 > **Ảnh cần bổ sung LV-16**  
 > Chụp terminal có các dòng PASS và kết quả cleanup. Gợi ý tệp `5-5-trial-smoke.png`.

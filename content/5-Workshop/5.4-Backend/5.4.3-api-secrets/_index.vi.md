@@ -17,9 +17,7 @@ Mở `infra/cdk/lib/labelvoice-production-stack.js` và tìm biến `targets`. H
 | `GET /v1/products/{gtin}` | Product | JSON sản phẩm hoặc trạng thái lỗi |
 | `POST /v1/speech` | Speech | MP3 hoặc JSON lỗi |
 
-Các route dùng truy cập công khai cho luồng đọc nhãn. API có throttle 10 request/giây, burst 20. Reserved concurrency lần lượt là Site 8, Product 2 và Speech 1, giúp tách lưu lượng tải OCR khỏi xử lý tra cứu.
-
-Trong AWS Console sau khi production đã được triển khai, mở **API Gateway → LabelVoiceProduction → Routes**, đối chiếu từng integration. Trial dùng một handler chung và chỉ cung cấp các route đã định nghĩa trong trial stack.
+API phục vụ luồng đọc nhãn công khai với giới hạn 10 yêu cầu/giây và burst 20. Số lượt Lambda chạy đồng thời được dành riêng lần lượt là 8 cho Site, 2 cho Product và 1 cho Speech. Sau khi triển khai production, vào **API Gateway → LabelVoiceProduction → Routes** và đối chiếu các đích tích hợp. Các route trong môi trường thử nghiệm dùng chung một handler.
 
 > **Ảnh cần bổ sung LV-12**  
 > Chụp Routes và Integrations với route product, health và speech của production. Nếu dùng trial, chụp route của `LabelVoiceTrial` và ghi đúng môi trường. Gợi ý tệp `5-4-api-routes.png`.
@@ -32,9 +30,9 @@ Trong AWS Console sau khi production đã được triển khai, mở **API Gate
 | Product | Get/Put/Update/Delete item trong bảng cache, ghi log riêng |
 | Speech | UpdateItem cho khóa quota speech, ghi log riêng, đọc đúng secret khi cấu hình có ARN |
 
-Lambda resource permission cho phép API Gateway gọi hàm và giới hạn theo source account/API ARN. Trên Console, mở mỗi Lambda, xem **Configuration → Permissions** để đối chiếu execution role với source.
+Quyền trên tài nguyên Lambda cho phép API Gateway gọi hàm, với phạm vi giới hạn theo tài khoản nguồn và ARN của API. Vào **Lambda → Configuration → Permissions** để kiểm tra vai trò thực thi của từng hàm.
 
-## 3. Secret cho Google TTS production
+## 3. Secret tùy chọn cho Google TTS ở production
 
 Đây là phần tùy chọn khi đã có dự án Google Cloud phù hợp. Trong Secrets Manager cùng region, tạo hoặc chọn secret do nhóm quản lý. Secret dùng **Plaintext** chứa raw API key, được giới hạn cho Google Cloud Text-to-Speech, với khóa mã hóa mặc định của Secrets Manager theo hướng dẫn repo.
 
@@ -54,7 +52,7 @@ Khi để biến ARN trống, cấu hình cloud speech bị tắt và UI dùng g
 
 ## 4. Xem log và chẩn đoán
 
-Production có bốn log group với retention 14 ngày. Trong CloudWatch, mở **Logs → Log groups** và tìm `LabelVoice`.
+Production có bốn nhóm log với thời gian lưu 14 ngày. Trong CloudWatch, tìm tên các nhóm log `LabelVoice` dưới đây.
 
 | Log group | Mục đích |
 | --- | --- |
