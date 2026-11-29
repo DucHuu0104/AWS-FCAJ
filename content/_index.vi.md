@@ -21,7 +21,7 @@ chapter: false
 
 &emsp; **Vị trí thực tập:** FCJ Cloud Intern
 
-&emsp; **Thời gian thực tập:** Từ ngày 08/09/2026 đến ngày 31/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 08/09/2026 đến ngày 14/12/2026
 
 <img src="/images/avatar.jpg" alt="Your profile picture" width="300">
 

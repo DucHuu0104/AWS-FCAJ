@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong suốt thời gian thực tập tại Amazon Web Services Vietnam vị trí FCJ Cloud Intern từ 08/09/2026 đến 31/12/2026, em đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
+Trong suốt thời gian thực tập tại Amazon Web Services Vietnam vị trí FCJ Cloud Intern từ 08/09/2026 đến 14/12/2026, em đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
 
 Em đã có cơ hội trải nghiệm một lộ trình bài bản và đầy đủ, tương tự như đối với nhân sự chính thức. Chương trình bắt đầu từ việc tìm hiểu các kiến thức nền tảng về AWS và xây dựng cơ sở hạ tầng, sau đó mở rộng sang thực hành hiện đại hóa ứng dụng và áp dụng generative AI vào các bài toán thực tế.
 
